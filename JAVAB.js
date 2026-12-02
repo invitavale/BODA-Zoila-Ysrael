@@ -1,16 +1,19 @@
 /* =========================================================
-   Boda Lucía & Héctor — lógica de la invitación
+   Boda Zoila & Ysrael — lógica de la invitación
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-02-13T17:00:00-04:00';
-// Número de WhatsApp que recibe las confirmaciones (solo dígitos, con código de país).
-// Ejemplo: '18095551234'. Si queda vacío, el formulario solo muestra el mensaje de gracias.
-const RSVP_WHATSAPP = '';
+const FECHA_BODA = '2027-01-16T17:00:00-04:00';
+// WhatsApp que recibe las confirmaciones (solo dígitos, con código de país).
+// El invitado elige con quién confirmar; en la página solo se muestran los nombres.
+const RSVP_WHATSAPP = {
+    novia: '18093913445', // Zoila
+    novio: '18094197100'  // Ysrael
+};
 const UBICACIONES = {
-    // PENDIENTE: enlaces reales de Google Maps
-    ceremony: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros',
-    reception: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros'
+    // Club Matías Ramón Mella (MARAME): ceremonia en el jardín y recepción en el salón
+    ceremony: 'https://maps.app.goo.gl/J4uVoYNox2X3YLgs7',
+    reception: 'https://maps.app.goo.gl/J4uVoYNox2X3YLgs7'
 };
 
 let isPlaying = false;
@@ -159,10 +162,13 @@ function initializeGuests() {
         const nombreInput = document.getElementById('rNombre');
         if (nombreInput && !nombreInput.value) nombreInput.value = invitados[0] || ('Familia ' + familia);
     }
+    // Si el enlace trae pases, solo se ofrecen de 1 hasta ese número (máximo 5)
     const personas = document.getElementById('rPersonas');
     if (personas) {
-        personas.max = pases;
-        personas.placeholder = '(Máximo ' + pases + (pases === 1 ? ' persona)' : ' personas)');
+        Array.prototype.slice.call(personas.options).forEach(function (o) {
+            if (parseInt(o.value, 10) > pases) o.remove();
+        });
+        personas.value = String(Math.min(pases, personas.options.length));
     }
 }
 
@@ -181,32 +187,31 @@ function initializeRSVP() {
         e.preventDefault();
         error.textContent = '';
         const nombre = document.getElementById('rNombre').value.trim();
-        const tel = document.getElementById('rTel').value.trim();
         const va = asiste.value === 'si';
+        const con = document.getElementById('rConfirmarCon').value;
+        const numero = RSVP_WHATSAPP[con];
         const personas = parseInt(document.getElementById('rPersonas').value, 10);
         const mensaje = document.getElementById('rMensaje').value.trim();
 
         if (!nombre) { error.textContent = 'Por favor escribe tu nombre.'; return; }
-        if (va && !(personas > 0)) { error.textContent = 'Indica cuántas personas asistirán.'; return; }
+        if (va && !(personas > 0)) { error.textContent = 'Elige cuántas personas asistirán.'; return; }
         if (va && pasesMax && personas > pasesMax) {
             error.textContent = 'Tienes ' + pasesMax + (pasesMax === 1 ? ' lugar reservado.' : ' lugares reservados.');
             return;
         }
 
         const lineas = [
-            '*Confirmación de asistencia · Boda Lucía & Héctor*',
+            '*Confirmación de asistencia · Boda Zoila & Ysrael*',
             'Nombre: ' + nombre,
-            tel ? 'Teléfono: ' + tel : '',
-            va ? '✅ Sí asistiré · Personas: ' + personas : '❌ No podré asistir',
+            va ? '✅ Sí asistiré' : '❌ No podré asistir',
+            va ? 'Cantidad de personas: ' + personas : '',
             mensaje ? 'Mensaje: ' + mensaje : ''
         ].filter(Boolean).join('\n');
 
-        if (RSVP_WHATSAPP) {
-            window.open('https://wa.me/' + RSVP_WHATSAPP + '?text=' + encodeURIComponent(lineas), '_blank', 'noopener');
-        }
         showToast(va ? '¡Gracias por confirmar! Te esperamos.' : 'Gracias por avisarnos. ¡Te extrañaremos!');
-        form.reset();
-        campoPersonas.classList.remove('is-hidden');
+        const url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(lineas);
+        const w = window.open(url, '_blank');
+        if (!w) window.location.href = url; // si el navegador bloquea la ventana nueva
     });
 }
 

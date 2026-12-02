@@ -12,20 +12,20 @@
         mesaRegalosUrl: '',
         titulares: [
             {
-                nombre: 'Lucía Alejandra Rosario',
+                nombre: 'Zoila Gutiérrez',
                 cuentas: [
-                    ['Banco · Ahorro', '000-000000-0']
+                    ['Banco BHD · Ahorro', '41760130016']
                 ],
-                cedula: '000-0000000-0',
-                correo: 'lucia@ejemplo.com'
+                cedula: '402-1135193-3',
+                correo: ''
             },
             {
-                nombre: 'Héctor Daniel Peña',
+                nombre: 'Carlos Ysrael Alba',
                 cuentas: [
-                    ['Banco · Ahorro', '000-000000-0']
+                    ['Asociación Cibao · Ahorro', '100250066978']
                 ],
-                cedula: '000-0000000-0',
-                correo: 'hector@ejemplo.com'
+                cedula: '402-1885420-2',
+                correo: ''
             }
         ]
     };
@@ -152,8 +152,8 @@
     window.closeGiftModal = closeGiftModal;
     window.showGifts = openGiftModal; // compatibilidad con onclick="showGifts()"
     /* ----- Código de vestimenta (imagen flotante) ----- */
-    const DRESS_IMG = 'codigo-vestimenta.jpg?v=5';
-    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=5';
+    const DRESS_IMG = 'codigo-vestimenta.jpg?v=6';
+    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=6';
 
     function buildDress() {
         if (document.getElementById('rgDressOverlay')) return;
@@ -162,7 +162,7 @@
               '<div class="rg-sheet rg-dress">' +
                 '<button type="button" class="rg-close" aria-label="Cerrar">&times;</button>' +
                 '<picture><source media="(max-width: 640px)" srcset="' + DRESS_IMG_MOVIL + '">' +
-                '<img src="' + DRESS_IMG + '" alt="Paleta de colores, vestimenta formal. Tonos sugeridos: verde salvia, verde oliva, terracota, naranja quemado, camel, chocolate, burgundy, borgoña y negro." loading="lazy"></picture>' +
+                '<img src="' + DRESS_IMG + '" alt="Paleta de colores, vestimenta formal. Tonos pastel sugeridos: rosa pastel, melocotón, menta, azul cielo, amarillo pastel, crema y gris claro. Evitar morado y lila." loading="lazy"></picture>' +
               '</div>' +
             '</div>');
         const o = document.getElementById('rgDressOverlay');
